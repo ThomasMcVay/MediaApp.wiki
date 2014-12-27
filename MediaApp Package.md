@@ -11,15 +11,16 @@ AppPrefs.py = Settings that change on a per user basis, colors, fonts, line widt
 
 Quick Start:
 To get started quickly, simply download the MediaApp Package folder into your application directory. Then copy the following files into your application directory:
-AppPrefs.py
-AppSettings.py
-ExampleScript.py
-MainWindow_defaultLayouts.ini
-MediaApp.ico
-run.py
+
+    AppPrefs.py
+    AppSettings.py
+    ExampleScript.py
+    MainWindow_defaultLayouts.ini
+    MediaApp.ico
+    run.py
 
 Then run: 
-python ExampleScript.py
+    python ExampleScript.py
 
 
 
