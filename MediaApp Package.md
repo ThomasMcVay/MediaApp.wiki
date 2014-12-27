@@ -9,7 +9,8 @@ AppSettings.py = Settings that change on per application basis, graph functions,
 AppPrefs.py = Settings that change on a per user basis, colors, fonts, line widths, etc. These settings will generally be exposed to the end user in your preferences window.
 
 
-Quick Start:
+**Quick Start:**
+
 To get started quickly, simply download the MediaApp Package folder into your application directory. Then copy the following files into your application directory:
 
     AppPrefs.py
