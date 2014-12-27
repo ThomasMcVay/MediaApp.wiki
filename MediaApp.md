@@ -1,3 +1,5 @@
+**PROJECT IS CURRENTLY UNDER HEAVY DEVELOPMENT, EXPECT LARGE STRUCTURAL CHANGES TO HAPPEN, USE AT YOUR OWN RISK**
+
 Media App is designed to be placed as a subpackage in your Application's source directory. You can then use the exposed methods and classes to initialize the core, add windows, add widgets, etc.
 
 
