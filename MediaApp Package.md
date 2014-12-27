@@ -22,5 +22,7 @@ To get started quickly, simply download the MediaApp Package folder into your ap
 Then run: 
     python ExampleScript.py
 
+See how it looks, and start editing the files you copied.
+
 
 
