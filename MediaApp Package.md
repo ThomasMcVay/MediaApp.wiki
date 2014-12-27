@@ -1,12 +1,15 @@
 Media App is designed to be placed as a subpackage in your Application's source directory. You can then use the exposed methods and classes to initialize the core, add windows, add widgets, etc.
 
-There are 3 levels of custom parameters:
+
+
+**There are 3 levels of custom parameters:**
 
 AppAttributes.py = Values common across all applications, loaded on a per project basis, curXpos, curYpos, root settings (see nuke) etc. Generally the should not need to be changed for a custom application, but nobody's going to stop you.
 
 AppSettings.py = Settings that change on per application basis, graph functions, widgets, font availability, preferences window etc
 
 AppPrefs.py = Settings that change on a per user basis, colors, fonts, line widths, etc. These settings will generally be exposed to the end user in your preferences window.
+
 
 
 **Quick Start:**
