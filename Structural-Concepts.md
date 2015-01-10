@@ -1,7 +1,25 @@
+## Near User End Framework Model
+  In order to better explain the purpose and scope of the MediaApp framework, I
+  am inventing a term "Near User End Framework" to describe a model of programming
+  structure I haven't seen anywhere before. For brevity I will shorten it to "NUE Framework"
+
+  There is likely a better term already
+  in use by other developers to describe what I am doing, but I don't have the experience
+  to say for sure. This invention should suffice for now, and I will replace this term
+  in the documentation once I find a suitable substitute.
+
+  The model can be broken into 5 layers:
+  Framework - Pyside(QT)
+  Near User End Framework - MediaApp
+  User End Application - Your Application
+  User End Scripts - Scripts developed for the User End Applicaations's API
+  User End Projects - Projects developed using your Application
+
+
 ## AppCore
   AppCore is an instance of the AppCore.Core class registered in `sys.modules` as 
   'AppCore'. See [here](http://code.activestate.com/recipes/65207-constants-in-python/) 
-  for the genesis of this idea. By using this obscure structure I am able 
+  for the genesis of this idea. By using this obscure pattern I am able 
   to expose the instance as if it were a module, and greatly simplify the namespace
 
     import AppCore
@@ -14,6 +32,11 @@
   [PySide](https://pyside.github.io/docs/pyside/index.html) will raise an
   error if you attempt to call another instance of it.
 
+  AppCore is a special subclass of NodeOwningObject, containing its own
+  nodes for the purpose of providing a root structure to the application.
+
+  AppCore also provides 3 different dictionaries of settings for the Various
+  levels of 
 ## NodeOwningObject
   A NodeOwningObject is an object that implements a number of methods for
   creating and managing nodes. NodeOwningObjects will usually do this by 
@@ -25,7 +48,7 @@
   functionality, and any other methods that depend on the AppCore.allNodes()
   method.
 
-  AppCore is a special type of NodeOwningObject that has overridden most of 
+  AppCore is a special subclass of NodeOwningObject that has overridden most of 
   the classes default methods.
 
 ## NodeLinkedWidget
