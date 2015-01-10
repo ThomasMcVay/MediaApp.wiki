@@ -1,4 +1,4 @@
-### Near User End Framework Model (NUE Framework0
+### Near User End Framework Model (NUE Framework)
   In order to better explain the purpose and scope of the MediaApp framework, I am 
   inventing a term "Near User End Framework" to describe a model of programming
   structure I haven't seen anywhere before. For brevity I will shorten it to "NUE Framework"
