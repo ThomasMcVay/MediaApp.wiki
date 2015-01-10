@@ -9,16 +9,11 @@
   in the documentation once I find a suitable substitute.
 
   The model can be broken into 5 layers:
-
-  Framework - Pyside(QT)
-
-  Near User End Framework - MediaApp
-
-  User End Application - Your Application
-
-  User End Scripts - Scripts developed for the User End Applicaations's API
-
-  User End Projects - Projects developed using your Application
+    Framework - Pyside(QT)
+    Near User End Framework - MediaApp
+    User End Application - Your Application
+    User End Scripts - Scripts developed for the User End Applicaations's API
+    User End Projects - Projects developed using your Application
 
 
 ## AppCore
