@@ -29,10 +29,30 @@ Use Specific Packages:
 
 Structural Concepts:
     
-    NodeOwningObject:
+    AppCore:
+        AppCore is an instance of the AppCore.Core class registered in sys.modules
+        as 'AppCore'. See 
 
+        AppCore is not explicitly defined as a singleton, but since it creates a
+        QApplication object as part of its __init__() method, QT will raise an
+        error if you attempt to call another instance of it.
+    NodeOwningObject:
+        A NodeOwningObject is an object that implements a number of methods for
+        creating and managing nodes. NodeOwningObjects will usually do this by 
+        inheriting the NodeOwningObject class.
+
+        By default all of the nodes that a NodeOwningObject creates or registers
+        are subsequently registered with AppCore. This can be overridden, but is
+        highly discouraged as this will break default project saving/loading 
+        functionality, and any other methods that depend on the AppCore.allNodes()
+        method.
+
+        AppCore is a special type of NodeOwningObject that has overridden most of 
+        the classes default methods.
     NodeLinkedWidget:
-    
+        A NodeLinkedWidget is a widget, that upon creation, will create a specialized
+        node for itself with the NodeOwningObject it is assigned to. If no 
+        NodeOwningObject is assigned, it will create the node with
     ActiveNode:
         AppCore allows for exactly one node to be active at any given time. I 
         currently can not think of a need for the use of an active Node for each 
