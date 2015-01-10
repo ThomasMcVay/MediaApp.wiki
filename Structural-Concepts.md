@@ -2,8 +2,8 @@
   AppCore is an instance of the AppCore.Core class registered in `sys.modules` as 
   'AppCore'. See 
   [here](http://code.activestate.com/recipes/65207-constants-in-python/) 
-  for the genesis of this idea. By using this obscure structure I am able to
-  expose the instance as if it were a module, and greatly simplify the
+  for the genesis of this idea. By using this obscure structure I am able 
+  to expose the instance as if it were a module, and greatly simplify the
   namespace
 
     import AppCore
