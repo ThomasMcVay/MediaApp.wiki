@@ -8,7 +8,7 @@
     print AppCore.allNodes()
 
   AppCore is not explicitly defined as a singleton, but since it creates a
-  QApplication object as part of its `__init__()` method, QT will raise an
+  `QtGui.QApplication` object as part of its `__init__()` method, QT will raise an
   error if you attempt to call another instance of it.
 
 ## NodeOwningObject
