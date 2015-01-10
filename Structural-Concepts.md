@@ -7,8 +7,10 @@
     import AppCore
     print AppCore.allNodes()
 
-  AppCore is not explicitly defined as a [singleton](https://kasunh.wordpress.com/2012/10/08/singleton-in-python/)
-  , but since it creates a `QtGui.QApplication` object as part of its `__init__()` method, 
+  AppCore is not explicitly defined as a 
+  [singleton](https://kasunh.wordpress.com/2012/10/08/singleton-in-python/),
+  but since it creates a `QtGui.QApplication`
+  object as part of its `__init__()` method, 
   [PySide](https://pyside.github.io/docs/pyside/index.html) will raise an
   error if you attempt to call another instance of it.
 
