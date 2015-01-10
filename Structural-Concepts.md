@@ -7,12 +7,12 @@
   doing, but I don't have the experience to say for sure. This invention should suffice for now, and I will replace this term
   in the documentation once I find a suitable substitute.
 
-  The model in its simplest form can be broken into 3 layers:
+The model in its simplest form can be broken into 3 layers:
   1. **Underlying Framework** - Pyside(QT)
   2. **Near User End Framework** - MediaApp
   3. **User End Application** - Your Application
 
-  And two additional layers are possible depending on the NUE Framework's Structural Goals
+Two additional layers are possible depending on the NUE Framework's Structural Goals
   4. **User End Scripts** - Scripts developed for the User End Applicaations's API
   5. **User End Projects** - Projects developed using your Application
 
