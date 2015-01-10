@@ -12,8 +12,8 @@ The model in its simplest form can be broken into 3 layers:
   2. **Near User End Framework** - MediaApp
   3. **User End Application** - Your Application
 
-Two additional layers are possible depending on the **Structural Goals** of the **NUE Framework** 
-  4. **User End Scripts** - Scripts developed for the User End Applicaations's API
+Additional layers are possible depending on the **Structural Goals** of the **NUE Framework** 
+  4. **User End Scripts** - Scripts developed for the User End Applications's API
   5. **User End Projects** - Projects developed using your Application
 
   In short, the idea behind the NUE Framework is to provide a developer with as
