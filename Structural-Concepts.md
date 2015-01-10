@@ -1,4 +1,4 @@
-# AppCore:
+## AppCore
   AppCore is an instance of the AppCore.Core class registered in sys.modules
   as 'AppCore'. See 
   [here](http://code.activestate.com/recipes/65207-constants-in-python/)
@@ -10,7 +10,7 @@
   QApplication object as part of its __init__() method, QT will raise an
   error if you attempt to call another instance of it.
 
-# NodeOwningObject:
+## NodeOwningObject
   A NodeOwningObject is an object that implements a number of methods for
   creating and managing nodes. NodeOwningObjects will usually do this by 
   inheriting the NodeOwningObject class.
@@ -24,12 +24,12 @@
   AppCore is a special type of NodeOwningObject that has overridden most of 
   the classes default methods.
 
-# NodeLinkedWidget:
+## NodeLinkedWidget
   A NodeLinkedWidget is a widget, that upon creation, will create a specialized
   node for itself with the NodeOwningObject it is assigned to. If no 
   NodeOwningObject is assigned, it will create the node with
 
-# ActiveNode:
+## ActiveNode
   AppCore allows for exactly one node to be active at any given time. I 
   currently can not think of a need for the use of an active Node for each 
   NodeOwningObject.
@@ -42,7 +42,7 @@
   ActiveNode is expected to know what attributes the object will attempt to
   call for, and implement them accordingly.
 
-# SensitiveObjects:
+## SensitiveObjects
   Objects may be registered with AppCore as sensitive to the ActiveNode. 
   SensitiveObjects are expected to implement setActiveNode as a method to 
   receive pointers to the active node. This is necessary because the 
@@ -59,4 +59,4 @@
   ActiveNode may or may not have implemented the attribute the 
   SensitiveObject is asking for.
 
-# TimelineIndependence:
+## TimelineIndependence
