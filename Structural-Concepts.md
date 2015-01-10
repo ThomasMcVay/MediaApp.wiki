@@ -3,9 +3,8 @@
   am inventing a term "Near User End Framework" to describe a model of programming
   structure I haven't seen anywhere before. For brevity I will shorten it to "NUE Framework"
 
-  There is likely a better term already
-  in use by other developers to describe what I am doing, but I don't have the experience
-  to say for sure. This invention should suffice for now, and I will replace this term
+  There is likely a better term already in use by other developers to describe what I am 
+  doing, but I don't have the experience to say for sure. This invention should suffice for now, and I will replace this term
   in the documentation once I find a suitable substitute.
 
   The model can be broken into 5 layers:
@@ -14,6 +13,7 @@
   3. User End Application - Your Application
   4. User End Scripts - Scripts developed for the User End Applicaations's API
   5. User End Projects - Projects developed using your Application
+
 
 
 ## AppCore
