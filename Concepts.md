@@ -34,8 +34,9 @@ Structural Concepts:
     NodeLinkedWidget:
     
     ActiveNode:
-        AppCore allows for exactly one node to be active at any given time. I currently
-        can not think of a need for the use of an active Node for each NodeOwningObject.
+        AppCore allows for exactly one node to be active at any given time. I 
+        currently can not think of a need for the use of an active Node for each 
+        NodeOwningObject.
 
         Editing of a node is not precluded by its lack of active status. The status 
         assignment is simply so that nodes and widgets may be sensitive to a node's 
