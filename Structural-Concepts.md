@@ -8,11 +8,15 @@
   in the documentation once I find a suitable substitute.
 
   The model can be broken into 5 layers:
-  1. Framework - Pyside(QT)
-  2. Near User End Framework - MediaApp
-  3. User End Application - Your Application
-  4. User End Scripts - Scripts developed for the User End Applicaations's API
-  5. User End Projects - Projects developed using your Application
+  1. **Underlying Framework** - Pyside(QT)
+  2. **Near User End Framework** - MediaApp
+  3. **User End Application** - Your Application
+  4. **User End Scripts** - Scripts developed for the User End Applicaations's API
+  5. **User End Projects** - Projects developed using your Application
+
+  In short, the idea behind the NUE Framework is to provide a developer with as
+  many structures as are made obvious by considering both the **Underlying Framework**
+  and a given set of structural goals.
 
 
 
