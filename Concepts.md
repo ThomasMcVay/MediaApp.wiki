@@ -32,6 +32,7 @@ Structural Concepts:
     AppCore:
         AppCore is an instance of the AppCore.Core class registered in sys.modules
         as 'AppCore'. See 
+        [here](http://code.activestate.com/recipes/65207-constants-in-python/)[/here]
 
         AppCore is not explicitly defined as a singleton, but since it creates a
         QApplication object as part of its __init__() method, QT will raise an
