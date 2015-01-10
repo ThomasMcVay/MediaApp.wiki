@@ -18,7 +18,17 @@ Additional layers are possible depending on the **Structural Goals** of the **NU
 
 In short, the idea behind the NUE Framework is to provide a developer with as
 many structures as are made obvious by considering both the **Underlying Framework**
-and a given set of **Structural Goals**.
+and a given set of **Structural Goals**
+
+The primary difference between a **NUE Framework** and a regular Framework is that an **NUE Framework** has 
+structural requirements that make it unsuitable for other Frameworks to be developed from it. Also because the 
+explicit intent of the **NUE Framework** is to not be more than one step away from a **User End Application**, 
+certain amounts of language abuse and magic are made less cumbersome. Of course this not extend the developer unlimited license to make their code none generic, but it does limit the range of supported use
+cases substantially enough to make these types of abuses easier to justify.
+
+
+In the case of MediaApp, the primary structural goal is to provide Node Based GUIs and data structures. The 
+complexity inherent in such a structure necessitates the use of the **NUE Framework**. An example of the abuses I mentioned can be found in the AppCore section below, where I am abusing the sys.modules dictionary for the purposes of simplifying the namespace of the api.
 
 ## AppCore
   AppCore is an instance of the AppCore.Core class registered in `sys.modules` as 
