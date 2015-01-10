@@ -41,8 +41,25 @@ Structural Concepts:
         Editing of a node is not precluded by its lack of active status. The status 
         assignment is simply so that nodes and widgets may be sensitive to a node's 
         active status.
+
+        If the node is providing anything to a particular class of objects, the 
+        ActiveNode is expected to know what attributes the object will attempt to
+        call for, and implement them accordingly.
     SensitiveObjects:
-        Objects may be    
+        Objects may be registered with AppCore as sensitive to the ActiveNode. 
+        SensitiveObjects are expected to implement setActiveNode as a method to 
+        receive pointers to the active node. This is necessary because the 
+        ActiveNode will often provide QT Objects such as a QToolBar, and QT's design
+        makes it impractical to call AppCore.getActiveObject() each time these 
+        objects are painted on screen. 
+
+        When AppCore.setActiveNode is called, setActiveNode will be called on each 
+        registered with AppCore. The object provided may be None.
     
+        When attempting to call or retrieve attributes from the ActiveNode, the 
+        SensitiveObject is expected to call hasattr() and callable() accordingly 
+        on the ActiveNode and attribute so that an exception does not occur. The
+        ActiveNode may or may not have implemented the attribute the 
+        SensitiveObject is asking for.
     TimelineIndependence
 
