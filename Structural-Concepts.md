@@ -16,11 +16,9 @@ Additional layers are possible depending on the **Structural Goals** of the **NU
   4. **User End Scripts** - Scripts developed for the User End Applications's API
   5. **User End Projects** - Projects developed using your Application
 
-  In short, the idea behind the NUE Framework is to provide a developer with as
-  many structures as are made obvious by considering both the **Underlying Framework**
-  and a given set of **Structural Goals**.
-
-
+In short, the idea behind the NUE Framework is to provide a developer with as
+many structures as are made obvious by considering both the **Underlying Framework**
+and a given set of **Structural Goals**.
 
 ## AppCore
   AppCore is an instance of the AppCore.Core class registered in `sys.modules` as 
