@@ -116,11 +116,11 @@ Knobs are the only modifiable objects in MediaApp that can either be undone or r
 UndoQueue items are either single tuples, or lists of tuples, a given UndoQueue may contain a mixture of both.
 
 **Contents of each tuple:**
- 0. A the memory address at which the corresponding object exists. If it is a Node/Knob that has been created or deleted, this is simply a value of True or False accordingly.
- 1. An **UndoAction** which is sa /tring that contains a executable call that will either:
-  * set value or script of a Knob back to where it was. (example "AppCore.TimeLineWidget['Clip001']['xpos'].setValue(50)").
-  * Delete a Node or Knob that was created (Can't be by nodeName, has to be by pointer, investigate pkl pointer recration effect)
-  * Recreate a Node or Knob from a [pkl](https://docs.python.org/3.4/library/pickle.html).
+  0. A the memory address at which the corresponding object exists. If it is a Node/Knob that has been created or deleted, this is simply a value of True or False accordingly.
+  1. An **UndoAction** which is sa /tring that contains a executable call that will either:
+    * set value or script of a Knob back to where it was. (example "AppCore.TimeLineWidget['Clip001']['xpos'].setValue(50)").
+    * Delete a Node or Knob that was created (Can't be by nodeName, has to be by pointer, investigate pkl pointer recration effect)
+    * Recreate a Node or Knob from a [pkl](https://docs.python.org/3.4/library/pickle.html).
 
 
 **There are 4 levels of UndoQueues:**
