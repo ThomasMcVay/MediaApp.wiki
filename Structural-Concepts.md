@@ -98,4 +98,3 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   ActiveNode may or may not have implemented the attribute the 
   SensitiveObject is asking for.
 
-## TimelineIndependence
