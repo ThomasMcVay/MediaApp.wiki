@@ -77,11 +77,11 @@ When a user asks to delete a Node or Knob it is not actually deleted. *SoftDelet
   * Linked Widgets and properties Widgets are hidden.
   * The Node is "Disowned" by the **NodeOwningObject** but not "emancipated".
   * It still contains a pointer to its "estranged" owner
-  * The last remaining pointer to the Node/Knob is left in the UndoQueue. 
+  * The last remaining pointer to the Node/Knob is left in the [UndoQueue](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoqueue). 
 
-The Node/Knob is deleted permanently by the garbage collector once UndoQueue discards it. Discards will happen only when the UndoQueue is beyond it's preferred threshold.
+The Node/Knob is deleted permanently by the garbage collector once UndoQueue discards it. Discards will happen only when the [UndoQueue](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoqueue) is beyond it's preferred threshold.
 
-If *SoftDelete* is called again (because of an **UndoAction**):
+If **SoftDelete** is called again (because of an [UndoAction](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoaction)):
   * The Node/Knob ReRegisters itself with it's estranged owner
   
 ## UndoQueue
@@ -94,11 +94,11 @@ An **UndoQueue** item can be either an [UndoAction](https://github.com/ThomasMcV
 
 
 **There are 4 types of UndoQueues:**
- 1. AppCore.UndoQueue provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut. Order of objects is subject to change
- 2. NodeOwningObject.UndoQueue Lists of changes to multiple knobs at a time are registered (ie xpos, ypos). Additionally Creation or Deletion of Nodes will be registered by the NodeOwningObject. The primary case for this is drag events, in which a special watch flag is set with AppCore.UndoQueue to watch for and return changes for a given period of time. Undo/Redo events are broadcast to AppCore so that the object may be flipped.
+ 1. **AppCore.UndoQueue** provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut. Order of objects is subject to change
+ 2. **NodeOwningObject.UndoQueue** Lists of changes to multiple knobs at a time are registered (ie xpos, ypos). Additionally Creation or Deletion of Nodes will be registered by the NodeOwningObject. The primary case for this is drag events, in which a special watch flag is set with **AppCore.UndoQueue** to watch for and return changes for a given period of time. Undo/Redo events are broadcast to [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) so that the object may be flipped.
 
- 3. Node.UndoQueue Changes to any Knob are registered. Additionally Creation or Deletion of Knobs will be registered by the Node. Undo/Redo events are broadcast to Parents/AppCore, so the object may be flipped.
- 4. Knob.UndoQueue is the lowest level of **UndoQueue**, objects are registered with both the parent Node, and with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore). In the event parent is not a node, or there is no parent, objects are not registered at all. Undo Objects are added exclusively by `setValue` or `setScript`. `setValue` and `setScript` both accept the kwarg `undo = False` for instances where one of these functions is called repeatedly, and multiple undo events are not desirable (ie a drag event). Can be accessed via assigned keyboard shortcuts when the Knob has focus. 
+ 3. **Node.UndoQueue** Changes to any Knob are registered. Additionally Creation or Deletion of Knobs will be registered by the Node. Undo/Redo events are broadcast to Parents/[AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore), so the object may be flipped.
+ 4. **Knob.UndoQueue** is the lowest level of **UndoQueue**, objects are registered with both the parent Node, and with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore). In the event parent is not a node, or there is no parent, objects are not registered at all. Undo Objects are added exclusively by `setValue` or `setScript`. `setValue` and `setScript` both accept the kwarg `undo = False` for instances where one of these functions is called repeatedly, and multiple undo events are not desirable (ie a drag event). Can be accessed via assigned keyboard shortcuts when the Knob has focus. 
 
 
 Each time an undo/redo event occurs, `processUndoAction(action)` or `processRedoAction(action)` is called on the Knob, passing the set parameter to it. In both cases the first thing the Knob does is call `flipUndoAction(action)`, or `flipRedoAction(action)` on all of its ancestors. No matter where the action is at in any queue, unless it is part of an [UndoSequence](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undosequence), it is flipped from undo/redo to the top of the opposite stack. If the action is part of an [UndoSequence](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undosequence) it is left alone.
@@ -110,11 +110,11 @@ Special Cases:
  * Looping Scripts that are designed not to be undoable should call `AppCore.ignoreUndoEvents()` at the beginning of the script, then call `AppCore.registerUndoEvents()` at the end.  (A special wrapper for these kinds of scripts that does this automatically may be announced in the future.)
 
 ## UndoAction
-  0. A pointer to the corresponding object. If it is a Node/Knob that has been **SoftDeleted**, this will be the last persistent pointer to the object.
+  0. A pointer to the corresponding object. If it is a Node/Knob that has been [SoftDeleted](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#softdelete), this will be the last persistent pointer to the object.
   1. An **ActionString** which is a string that contains a executable call that will either:
     
     * set value or script of a Knob back to where it was. (example "['xpos'].setValue(50)").
-    * call **SoftDelete** on a Node or Knob.
+    * call [SoftDelete](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#softdelete) on a Node or Knob.
 
 ## UndoSequence
 Simply a list of [UndoActions](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoaction)
