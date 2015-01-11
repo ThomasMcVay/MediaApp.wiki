@@ -12,7 +12,10 @@ The files will be constructed as human editable ascii files with heavy reliance 
 
 At load time Instances of Nodes will be reconstructed with heavy reliance on `eval` Security concerns associated with these types of executions will be addressed directly in the load project functions.
 
+## Contextual Undo
+Separate UndoQueues handled in the context of each Knob, Node or NodeOwningObject that ultimately report to AppCore.UndoQueue.
 
+AppCore.UndoQueue also handles both RunOnce Scripts that will need a single Undo Object, and Looping Scripts that are given the power to disable the queuing of undo objects for a set period of time.
 
 ## Timeline Independence
 AppCore does not have a current time or frame. [NodeOwningObjects](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) shall be expected to provide these independently in a way that they do not conflict with each other.
