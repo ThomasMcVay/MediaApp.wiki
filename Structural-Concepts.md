@@ -45,7 +45,7 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   inheriting the **NodeOwningObject** class.
 
   By default all of the nodes that a **NodeOwningObject** creates or registers
-  are subsequently registered with **AppCore**. This can be overridden, but is
+  are subsequently registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) . This can be overridden, but is
   highly discouraged as this will break default project saving/loading 
   functionality, and any other methods that depend on the `AppCore.allNodes()`
   method.
@@ -58,17 +58,11 @@ A **NodeLinkedWidget** is a widget, that upon creation, will create a specialize
 
 Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create an instance of the widget type that it is linked to, and call `AppCore.dockThisWidget(widget)`
 ## ActiveNode
-  AppCore allows for exactly one node to be active at any given time. I 
-  currently can not think of a need for the use of an active Node for each 
-  NodeOwningObject.
+  [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore)  allows for exactly one node to be active at any given time. I currently can not think of a need for the use of an active Node for each [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject).
 
-  Editing of a node is not precluded by its lack of active status. The status 
-  assignment is simply so that nodes and widgets may be sensitive to a node's 
-  active status.
+  Editing of a node is not precluded by its lack of active status. The status assignment is simply so that nodes and widgets may be sensitive to a node's active status.
 
-  If the node is providing anything to a particular class of objects, the 
-  ActiveNode is expected to know what attributes the object will attempt to
-  call for, and implement them accordingly.
+  If the node is providing anything to a particular class of objects, the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) is expected to know what attributes the object will attempt to call for, and implement them accordingly.
 
 ## SensitiveObjects
   Objects may be registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) as sensitive to the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode). **SensitiveObjects** are expected to implement `setActiveNode` as a method to receive pointers to the active node. This is necessary because the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) will often provide QT Objects such as a [QToolBar](https://pyside.github.io/docs/pyside/PySide/QtGui/QToolBar.html), and QT's design makes it impractical to call `AppCore.getActiveObject()` each time these objects are painted on screen. 
