@@ -61,4 +61,21 @@ Example A Gamma formula for image data might be used in a color correction node,
    svg files are loaded automatically by IconFromSVG, and exposed as functions in the Icons package. The use of functions rather than instances here is important, because the icons get converted to a QIcon the contains a memory heavy QPixmap. By using a function, the QIcon isn't created in memory until you call for it, in this way I can add thousands of icons taking minimal disk space without impacting available memory. 
 
 
-  
+## TCP Presence
+Use [Pyro](http://pythonhosted.org/Pyro4/) to do a few unsoported things:
+  * Maintains both a remote copy, and a local copy of each object.
+  * Make it so that Calling setValue, setScript, createNode or SoftDelete causes the then also change the cloned remote object
+  * Set up a server bouncing system similar to Smedge so that users can operate with TCP functions as if they were using a TCP network.
+  * Create Temporary objects on ther server that points to the widget that a given user has set their focus in.
+
+Add some Gui Concepts:
+  * Large Profile Pictures should appear in the corner of any widget that you share a focus with.
+  * Small Profile Pictures should appear in the corner of any widget that is a parent of the NodeLinkedWidget they currently have focused
+  * Small Profile Pictures will appear above the node and parent nodes of any NodeLinkedWidget that a user is focused on.
+  * Double clicking on a ProfilePicture will open a chat session.
+  * Chat widget that displays conversation from current Widget.
+
+## NodeLinkedWidgets that are sub projects.
+Should look and feel like opening a normal NodeLinkedWidget. If another user has the project open, the second user will pull the Live version from the current server. Closing the widget will prompt the user to save if they are last out. 
+
+Versioning up, saving, etc will have scripting calls that can make changes to parent projects based on user end scripts.
