@@ -23,7 +23,7 @@ In short, the idea behind the NUE Framework is to provide a developer with as
 many structures as are made obvious by considering both the **Underlying Framework**
 and a given set of [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Goals)
 
-The primary difference between a **NUE Framework** and a regular Framework is that an **NUE Framework** has 
+The primary difference between a **NUE Framework** and a regular Framework is that a **NUE Framework** has 
 structural requirements that make it unsuitable for other Frameworks to be developed from it. Also because the 
 explicit intent of the **NUE Framework** is to not be more than one step away from a **User End Application**, 
 certain amounts of language abuse and magic are made less cumbersome. Of course this does not extend the developer of an **NUE Framework** unlimited license to make their code none generic, but it does limit the range of supported use cases substantially enough to make these types of abuses easier to justify.
