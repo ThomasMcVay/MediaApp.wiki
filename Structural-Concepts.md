@@ -7,7 +7,7 @@
   doing, but I don't have the experience to say for sure. This invention should suffice for now, and I will replace this term
   in the documentation once I find a suitable substitute.
 
-The model in its simplest form can be broken into 3 layers, with 2 additional layers are possible depending on the **Structural Goals** of the **NUE Framework**:
+The model in its simplest form can be broken into 3 layers, with 2 additional layers are possible depending on the [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Goals) of the **NUE Framework**:
   1. **Underlying Framework** - Pyside(QT)
   2. **Near User End Framework** - MediaApp
   3. **User End Application** - Your Application
@@ -16,7 +16,7 @@ The model in its simplest form can be broken into 3 layers, with 2 additional la
 
 In short, the idea behind the NUE Framework is to provide a developer with as
 many structures as are made obvious by considering both the **Underlying Framework**
-and a given set of **Structural Goals**
+and a given set of [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Goals)
 
 The primary difference between a **NUE Framework** and a regular Framework is that an **NUE Framework** has 
 structural requirements that make it unsuitable for other Frameworks to be developed from it. Also because the 
