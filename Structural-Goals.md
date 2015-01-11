@@ -18,7 +18,8 @@ In this way, different kinds of [WidgetLinkedNodes](https://github.com/ThomasMcV
    * CurveEditorWidget (Really only ever takes data from Knobs)
    * PropertiesBin (Just an abstraction for displaying [QDockWidgets](https://pyside.github.io/docs/pyside/PySide/QtGui/QDockWidget.html) that contain Knobs
    * BrowserBin (File browser supporting a variety of modes, collapsing file sequences, etc)
-   * ScriptEditor (Active Script )
+   * ScriptEditor 
+
 ## Node types spanning a variety of media types
 Media types will include but are not limited to:
    * Image Data/Streams
