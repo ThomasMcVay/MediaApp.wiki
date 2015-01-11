@@ -13,12 +13,37 @@ The files will be constructed as human editable ascii files with heavy reliance 
 At load time Instances of Nodes will be reconstructed with heavy reliance on `eval` Security concerns associated with these types of executions will be addressed directly in the load project functions.
 
 ## UndoQueue
-Again, keeping it fairly simple, a single method will be provided to register an undo action, and only one method will be needed to walk through the queue with undo/redo commands.
+Knobs are the only modifiable objects in MediaApp that can either be undone or redone. 
+There are 2 exceptions to this rule:
+ * Node creation and deletion
+ * Widgets that implement their own QUndoStack such as QTextEdit (Used in the ScriptEditor Widget) Undo operations in a QUndoStack will not be registered with any MediaApp UndoQueue, and are simply left to be useful in their own contexts.
+UndoQueues are either single, or groups of [pkls](https://docs.python.org/3.4/library/pickle.html) that can used to simply replace the Knobs in question at the time an undo/redo action is called.
 
-UndoQueue items will be python [pkls](https://docs.python.org/3.4/library/pickle.html) that can used to simply replace the instance in question at the time an undo/redo action is called. (What about contextual undo?)
+
+There are 4 levels of UndoQueues:
+ 1. AppCore.UndoQueue
+ 2. widget.UndoQueue
+ 3. node.UndoQueue
+ 4. knob.UndoQueue
+
+AppCore.UndoQueue provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut.
+
+widget.UndoQueue provides an undo context for actions specifically handled inside of a widget. Not all widgets implement an UndoQueue, because not all widgets edit Knobs. 
+
+ 
+
+
+Special Cases:
+ * Node or Knob Creation (but not deletion!)
+ * RunOnce Scripts that are designed to be undoable
+ * Looping Scripts that are designed not to be undoable, 
+## Contextual Undo
+Contextual undo events are handled by individual subclasses of the [UndoQueueingObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoqueueingobject) each registers events, with both its own UndoQueue/RedoQueue, and its parent object's UndoQueue. If no parent is found, the parent has no UndoQueue, or the parent specifically disallows registration of Undo Objects from its children, 
+
+When a contextual undo event occurs, the undo event is moved from AppCore.UndoQueue to the top of AppCore.RedoQueue, and also from the object's UndoQueue to the object's RedoQueue, and moved to the top of the RedoQueue at both levels.
 
 ## Timeline Independence
-AppCore shall not have a current time or frame. [NodeOwningObjects](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) shall be expected to provide these independently in a way that they do not conflict with each other.
+AppCore does not have a current time or frame. [NodeOwningObjects](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) shall be expected to provide these independently in a way that they do not conflict with each other.
 
 Example Case: An instance of a **TimelineWidget** will maintain a Timeline with several **NodeGraph** Nodes on it. Each **NodeGraph** when opened will have it's own separate timeline, so that when viewed that **nodegraph** may have data ranging from 0 to 100 where on the timeline that same data appears at the node's position at frame 800 to 900 
 
