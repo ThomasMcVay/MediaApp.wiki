@@ -62,7 +62,7 @@ Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create
 
   Editing of a node is not precluded by its lack of active status. The status assignment is simply so that nodes and widgets may be sensitive to a node's active status.
 
-  If the node is providing anything to a particular class of objects, the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) is expected to know what attributes the object will attempt to call for, and implement them accordingly.
+  If the node is providing anything to a particular class of objects, the **ActiveNode** is expected to know what attributes the object will attempt to call for, and implement them accordingly.
 
 ## SensitiveObjects
   Objects may be registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) as sensitive to the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode). **SensitiveObjects** are expected to implement `setActiveNode` as a method to receive pointers to the active node. This is necessary because the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) will often provide QT Objects such as a [QToolBar](https://pyside.github.io/docs/pyside/PySide/QtGui/QToolBar.html), and QT's design makes it impractical to call `AppCore.getActiveObject()` each time these objects are painted on screen. 
