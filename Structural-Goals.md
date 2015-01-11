@@ -1,4 +1,4 @@
-## Provide Node Based GUI and Data Structures
+## Node Based GUIs and Data Structures
 The entire foundation of the MediaApp data structure is based around Nodes that contain Knobs. If your user has some data, it should be inside of a Node. Nodes can not be transfered between NodeOwningObjects. Paste functionality is provided by creating an entirely new node, see Copy/Paste below
 
 This enables us to use generic project saving/loading, and generic undo redo functions that cost so much to develop on a per application basis.
