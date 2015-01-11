@@ -71,18 +71,8 @@ Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create
   call for, and implement them accordingly.
 
 ## SensitiveObjects
-  Objects may be registered with AppCore as sensitive to the ActiveNode. 
-  SensitiveObjects are expected to implement setActiveNode as a method to 
-  receive pointers to the active node. This is necessary because the 
-  ActiveNode will often provide QT Objects such as a QToolBar, and QT's design
-  makes it impractical to call AppCore.getActiveObject() each time these 
-  objects are painted on screen. 
+  Objects may be registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) as sensitive to the ActiveNode. **SensitiveObjects** are expected to implement setActiveNode as a method to receive pointers to the active node. This is necessary because the ActiveNode will often provide QT Objects such as a QToolBar, and QT's design makes it impractical to call AppCore.getActiveObject() each time these objects are painted on screen. 
 
-  When AppCore.setActiveNode is called, setActiveNode will be called on each 
-  registered with AppCore. The object provided may be None.
+  When `AppCore.setActiveNode` is called, `setActiveNode` will be called on each registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore). The object provided may be None.
     
-  When attempting to call or retrieve attributes from the ActiveNode, the 
-  SensitiveObject is expected to call hasattr() and callable() accordingly 
-  on the ActiveNode and attribute so that an exception does not occur. The
-  ActiveNode may or may not have implemented the attribute the 
-  SensitiveObject is asking for.
+  When attempting to call or retrieve attributes from the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode), the **SensitiveObject** is expected to call `hasattr()` and `callable()` accordingly on the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) and attribute so that an exception does not occur. The [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) may or may not have implemented the attribute the **SensitiveObject** is asking for.
