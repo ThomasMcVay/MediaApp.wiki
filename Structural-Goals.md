@@ -1,5 +1,5 @@
 ## Provide Node Based GUI and Data Structures
-The entire foundation of the MediaApp data structure is based around Nodes that contain Knobs. If your user has some data, it should be inside of a Node.
+The entire foundation of the MediaApp data structure is based around Nodes that contain Knobs. If your user has some data, it should be inside of a Node. Nodes can not be transfered between NodeOwningObjects. Paste functionality is provided by creating an entirely new node, see Copy/Paste below
 
 This enables us to use generic project saving/loading, and generic undo redo functions that cost so much to develop on a per application basis.
 
@@ -14,19 +14,24 @@ At load time Instances of Nodes will be reconstructed with heavy reliance on `ev
 
 ## UndoQueue
 Knobs are the only modifiable objects in MediaApp that can either be undone or redone. 
-There are 2 exceptions to this rule:
- * Node creation and deletion
+**There are 2 exceptions to this rule:**
+ * Node creation and deletion. (Because they contain Knobs)
  * Widgets that implement their own QUndoStack such as QTextEdit (Used in the ScriptEditor Widget) Undo operations in a QUndoStack will not be registered with any MediaApp UndoQueue, and are simply left to be useful in their own contexts.
-UndoQueues are either single, or groups of [pkls](https://docs.python.org/3.4/library/pickle.html) that can used to simply replace the Knobs in question at the time an undo/redo action is called.
 
+
+UndoQueue items are either single tuples, or lists of tuples, a given UndoQueue may contain a mixture of both.
+
+**Contents of each tuple:**
+0. A the memory address at which the corresponding object exists. If it is a Node/Knob that has been created or deleted, this is simply a value of True or False accordingly. 
+1. A [pkl](https://docs.python.org/3.4/library/pickle.html) of the object that can used to simply replace the Knob/Node in question at the time an undo/redo action is called.
 
 There are 4 levels of UndoQueues:
- 1. AppCore.UndoQueue
- 2. widget.UndoQueue
+ 1. AppCore.UndoQueue provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut.
+ 2. NodeOwningWidget.UndoQueue provides a local undo context, in which changes to multiple knobs at a time are registered (ie xpos, ypos), also Creation or Deletion of nodes will be registered.
  3. node.UndoQueue
  4. knob.UndoQueue
 
-AppCore.UndoQueue provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut.
+AppCore.UndoQueue 
 
 widget.UndoQueue provides an undo context for actions specifically handled inside of a widget. Not all widgets implement an UndoQueue, because not all widgets edit Knobs. 
 
