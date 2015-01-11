@@ -53,8 +53,8 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) is a special subclass of **NodeOwningObject** that has overridden most of 
   the classes default methods.
 
-## UndoQueueingObject
-  An undo owning object provides undo/redo queue functions at a level individual to an object.
+## UndoQueueingKnob
+  An **UndoQueueingKnob** provides undo/redo queue functions at a level individual to an a knob.
   Undo actions will be created in the same way they are at the AppCore level using the [pkl](https://docs.python.org/3.4/library/pickle.html) module. Once created inside the object they are then additionally registered to AppCore. When a contextual undo event occurs, the undo event will be pulled from the AppCore Undo Queue, as well as the Object Undo Queue, and moved to the top of the RedoQueue at both levels.
 
   In this way contextual undo actions will reorder the AppCore undo queue, so that backtracking through the entire AppCore undo queue will not result in that queue item being processed a second time.
