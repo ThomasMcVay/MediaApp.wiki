@@ -12,7 +12,7 @@ This Wiki Page describes in explicit detail the concepts that are necessary to u
   doing, but I don't have the experience to say for sure. This invention should suffice for now, and I will replace this term
   in the documentation once I find a suitable substitute.
 
-The model in its simplest form can be broken into 3 layers, with 2 additional layers are possible depending on the [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Goals) of the **NUE Framework**:
+The development model in its simplest form can be broken into 3 layers, with layers 4 and 5 possible depending on the [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Goals) of the **NUE Framework**:
   1. **Underlying Framework** - Pyside(QT)
   2. **Near User End Framework** - MediaApp
   3. **User End Application** - Your Application
