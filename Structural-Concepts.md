@@ -37,11 +37,14 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
     import AppCore
     print AppCore.allNodes()
 
-  **AppCore** is not explicitly defined as a [singleton](https://kasunh.wordpress.com/2012/10/08/singleton-in-python/), but since it creates a `QtGui.QApplication` object as part of its `__init__()` method, [PySide](https://pyside.github.io/docs/pyside/index.html) will raise an error if you attempt to call another instance of it.
+  **AppCore** is not explicitly defined as a [singleton](https://kasunh.wordpress.com/2012/10/08/singleton-in-python/), but since it creates a `QtGui.QApplication` object as part of its `__init__()` method. [PySide](https://pyside.github.io/docs/pyside/index.html) will raise an error if you attempt to call another instance of it.
 
   **AppCore** is a special subclass of [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject), containing its own nodes for the purpose of providing a root structure to the application.
 
-  **AppCore** also provides 3 different dictionaries of settings for the Various levels of 
+  **AppCore** also provides 3 different dictionaries of settings for various practical applications.
+  * AppAttributes is used as a store of data that changes on a per project basis. AppAttributes are written out to project files each time a user saves. It is recommended that the User End Application store any additional settings that might change on a per project basis here.
+  * AppPrefs are preference settings that can be defined by the user in the Preferences Window. The User End Application is also expected to provide a default version of AppPrefs.py that the user can revert to, and load on first use. It is recommended that the User End Application store any additional settings that might change on a per user basis here.
+  * AppSettings are look and feel settings designed to allow the User End Application to customize various behaviors of the MediaApp Framework to suit the needs of their application. Also it is recommended that the User End Application store any additional settings that might change from version to version of your application here.
 ## NodeOwningObject
   A **NodeOwningObject** is an object that implements a number of methods for
   creating and managing nodes. **NodeOwningObjects** will usually do this by 
