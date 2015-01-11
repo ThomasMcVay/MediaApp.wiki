@@ -71,7 +71,7 @@ Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create
   call for, and implement them accordingly.
 
 ## SensitiveObjects
-  Objects may be registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) as sensitive to the ActiveNode. **SensitiveObjects** are expected to implement setActiveNode as a method to receive pointers to the active node. This is necessary because the ActiveNode will often provide QT Objects such as a QToolBar, and QT's design makes it impractical to call AppCore.getActiveObject() each time these objects are painted on screen. 
+  Objects may be registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) as sensitive to the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode). **SensitiveObjects** are expected to implement `setActiveNode` as a method to receive pointers to the active node. This is necessary because the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) will often provide QT Objects such as a [QToolBar](https://pyside.github.io/docs/pyside/PySide/QtGui/QToolBar.html), and QT's design makes it impractical to call `AppCore.getActiveObject()` each time these objects are painted on screen. 
 
   When `AppCore.setActiveNode` is called, `setActiveNode` will be called on each registered with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore). The object provided may be None.
     
