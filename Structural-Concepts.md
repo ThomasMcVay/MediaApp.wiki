@@ -1,3 +1,8 @@
+
+This Wiki Page describes in explicit detail the concepts that are necessary to understanding the structure and scope of the MediaApp Framework. If you haven't already, please visit [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Goals) first to get a somewhat briefer outline of the Framework's goals before you start digging in here.
+
+***
+
 ### Near User End Framework Model (NUE Framework)
   In order to better explain the purpose and scope of the MediaApp framework, I am 
   inventing a term "Near User End Framework" to describe a model of programming
