@@ -47,7 +47,7 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   By default all of the nodes that a **NodeOwningObject** creates or registers
   are subsequently registered with **AppCore**. This can be overridden, but is
   highly discouraged as this will break default project saving/loading 
-  functionality, and any other methods that depend on the AppCore.allNodes()
+  functionality, and any other methods that depend on the `AppCore.allNodes()`
   method.
 
   [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) is a special subclass of **NodeOwningObject** that has overridden most of 
