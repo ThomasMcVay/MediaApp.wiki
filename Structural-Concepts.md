@@ -85,12 +85,12 @@ If *SoftDelete* is called again (because of an **UndoAction**):
   * The Node/Knob ReRegisters itself with it's estranged owner
   
 ## UndoQueue
-Knobs are the only modifiable objects in MediaApp that can either be undone or redone. 
+Knobs are the only modifiable objects in **MediaApp** that can either be undone or redone. 
 **There are 2 exceptions to this rule:**
  * Node creation and deletion. (Because they contain Knobs)
- * Widgets that implement their own QUndoStack such as QTextEdit (Used in the ScriptEditor Widget) Undo operations in a QUndoStack will not be registered with any MediaApp UndoQueue, and are simply left to be useful in their own contexts.
+ * Widgets that implement their own [QUndoStack](https://pyside.github.io/docs/pyside/PySide/QtGui/QUndoStack.html) such as [QTextEdit](https://pyside.github.io/docs/pyside/PySide/QtGui/QTextEdit.html) (Used in the **ScriptEditor** Widget) Undo operations in a [QUndoStack](https://pyside.github.io/docs/pyside/PySide/QtGui/QUndoStack.html) will not be registered with any **MediaApp** **UndoQueue**, and are simply left to be useful in their own contexts.
 
-An UndoQueue item can be either an **UndoAction** or an **UndoSequence**. A given UndoQueue may contain a mixture of both.
+An **UndoQueue** item can be either an [UndoAction](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoaction) or an [UndoSequence](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undosequence). A given **UndoQueue** may contain a mixture of both.
 
 
 **There are 4 types of UndoQueues:**
@@ -98,16 +98,16 @@ An UndoQueue item can be either an **UndoAction** or an **UndoSequence**. A give
  2. NodeOwningObject.UndoQueue Lists of changes to multiple knobs at a time are registered (ie xpos, ypos). Additionally Creation or Deletion of Nodes will be registered by the NodeOwningObject. The primary case for this is drag events, in which a special watch flag is set with AppCore.UndoQueue to watch for and return changes for a given period of time. Undo/Redo events are broadcast to AppCore so that the object may be flipped.
 
  3. Node.UndoQueue Changes to any Knob are registered. Additionally Creation or Deletion of Knobs will be registered by the Node. Undo/Redo events are broadcast to Parents/AppCore, so the object may be flipped.
- 4. Knob.UndoQueue is the lowest level of UndoQueue, objects are registered with both the parent Node, and with AppCore. In the event parent is not a node, or there is no parent, objects are not registered at all. Undo Objects are added exclusively by setValue or setScript. setValue and setScript both accept the kwarg `undo = False` for instances where one of these functions is called repeatedly, and multiple undo events are not desirable (ie a drag event). Can be accessed via assigned keyboard shortcuts when the Knob has focus. 
+ 4. Knob.UndoQueue is the lowest level of **UndoQueue**, objects are registered with both the parent Node, and with [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore). In the event parent is not a node, or there is no parent, objects are not registered at all. Undo Objects are added exclusively by `setValue` or `setScript`. `setValue` and `setScript` both accept the kwarg `undo = False` for instances where one of these functions is called repeatedly, and multiple undo events are not desirable (ie a drag event). Can be accessed via assigned keyboard shortcuts when the Knob has focus. 
 
 
-Each time an undo/redo event occurs, `processUndoAction(action)` or `processRedoAction(action)` is called on the Knob, passing the set parameter to it. In both cases the first thing the Knob does is call `flipUndoAction(action)`, or `flipRedoAction(action)` on all of its ancestors. No matter where the action is at in any queue, unless it is part of an **ActionSequence**, it is flipped from undo/redo to the top of the opposite stack. If the action is part of an **ActionSequence** it is left alone.
+Each time an undo/redo event occurs, `processUndoAction(action)` or `processRedoAction(action)` is called on the Knob, passing the set parameter to it. In both cases the first thing the Knob does is call `flipUndoAction(action)`, or `flipRedoAction(action)` on all of its ancestors. No matter where the action is at in any queue, unless it is part of an [UndoSequence](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undosequence), it is flipped from undo/redo to the top of the opposite stack. If the action is part of an [UndoSequence](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undosequence) it is left alone.
 
 
 Special Cases:
  * Node or Knob Creation or deletion. Changes to order AppCore.UndoQueue does not affect or be affected by creation or deletion of objects because once they are deleted, their contextual UndoQueues exist only as serialized objects in AppCore.UndoQueue, and will not be available to the user to make any calls that would modify the order.
- * RunOnce Scripts that are designed to be undoable. ScriptButtons are a special class of Knob that implement an UndoQueue very similar to that of NodeOwningObject, before the script starts, the knob calls AppCore.captureUndoSequence(), AppCore sets a flag and starts adding Undo objects to a list as they come in. Where the ScriptButton diverges from a NodeOwningObject though is that it then calls AppCore.popUndoSequence() instead of AppCore.retreiveUndoSequence(). This is because it is not practical for a script button to accept a setFocus event by the user, the only obvious place to run the undo event is in the global context.
- * Looping Scripts that are designed not to be undoable should call AppCore.ignoreUndoEvents() at the beginning of the script, then call AppCore.registerUndoEvents() at the end.  (A special wrapper for these kinds of scripts that does this automatically may be announced in the future.)
+ * RunOnce Scripts that are designed to be undoable. **ScriptButtons** are a special class of Knob that implement an **UndoQueue** very similar to that of NodeOwningObject, before the script starts, the knob calls `AppCore.captureUndoSequence()`, AppCore sets a flag and starts adding Undo objects to a list as they come in. Where the ScriptButton diverges from a NodeOwningObject though is that it then calls `AppCore.popUndoSequence()` instead of `AppCore.retreiveUndoSequence()`. This is because it is not practical for a script button to accept a setFocus event by the user, the only obvious place to run the undo event is in the global context.
+ * Looping Scripts that are designed not to be undoable should call `AppCore.ignoreUndoEvents()` at the beginning of the script, then call `AppCore.registerUndoEvents()` at the end.  (A special wrapper for these kinds of scripts that does this automatically may be announced in the future.)
 
 ## UndoAction
   0. A pointer to the corresponding object. If it is a Node/Knob that has been **SoftDeleted**, this will be the last persistent pointer to the object.
@@ -117,4 +117,4 @@ Special Cases:
     * call **SoftDelete** on a Node or Knob.
 
 ## UndoSequence
-Simply a list of **UndoActions**
+Simply a list of [UndoActions](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoaction)
