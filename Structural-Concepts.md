@@ -45,6 +45,7 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   * AppAttributes is used as a store of data that changes on a per project basis. AppAttributes are written out to project files each time a user saves. It is recommended that the User End Application store any additional settings that might change on a per project basis here.
   * AppPrefs are preference settings that can be defined by the user in the Preferences Window. The User End Application is also expected to provide a default version of AppPrefs.py that the user can revert to, and load on first use. It is recommended that the User End Application store any additional settings that might change on a per user basis here.
   * AppSettings are look and feel settings designed to allow the User End Application to customize various behaviors of the MediaApp Framework to suit the needs of their application. Also it is recommended that the User End Application store any additional settings that might change from version to version of your application here.
+
 ## NodeOwningObject
   A **NodeOwningObject** is an object that implements a number of methods for
   creating and managing nodes. **NodeOwningObjects** will usually do this by 
