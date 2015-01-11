@@ -106,3 +106,32 @@ When a contextual undo event occurs, the undo event is moved from AppCore.UndoQu
   Undo actions will be created in the same way they are at the AppCore level using the [pkl](https://docs.python.org/3.4/library/pickle.html) module. Once created inside the object they are then additionally registered to AppCore. When a contextual undo event occurs, the undo event will be pulled from the AppCore Undo Queue, as well as the Object Undo Queue, and moved to the top of the RedoQueue at both levels.
 
   In this way contextual undo actions will reorder the AppCore undo queue, so that backtracking through the entire AppCore undo queue will not result in that queue item being processed a second time.
+
+
+## UndoQueue
+Knobs are the only modifiable objects in MediaApp that can either be undone or redone. 
+**There are 2 exceptions to this rule:**
+ * Node creation and deletion. (Because they contain Knobs)
+ * Widgets that implement their own QUndoStack such as QTextEdit (Used in the ScriptEditor Widget) Undo operations in a QUndoStack will not be registered with any MediaApp UndoQueue, and are simply left to be useful in their own contexts.
+
+
+UndoQueue items are either single tuples, or lists of tuples, a given UndoQueue may contain a mixture of both.
+
+**Contents of each tuple:**
+0. A the memory address at which the corresponding object exists. If it is a Node/Knob that has been created or deleted, this is simply a value of True or False accordingly. 
+1. A [pkl](https://docs.python.org/3.4/library/pickle.html) of the object that can used to simply replace the Knob/Node in question at the time an undo/redo action is called.
+
+**There are 4 levels of UndoQueues:**
+ 1. AppCore.UndoQueue provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut. Order of objects is subject to change
+ 2. NodeOwningObject.UndoQueue Lists of changes to multiple knobs at a time are registered (ie xpos, ypos). Additionally Creation or Deletion of Nodes will be registered by the NodeOwningObject. The primary case for this is drag events, in which a special watch flag is set with AppCore.UndoQueue to watch for and return changes for a given period of time.
+ 3. Node.UndoQueue Changes to any Knob are registered. Additionally Creation or Deletion of Knobs will be registered by the Node. 
+ 4. Knob.UndoQueue is the lowest level of UndoQueue, objects are registered with both the parent Node, and with AppCore. In the event parent is not a node, or there is no parent, objects are not registered at all. Can be accessed via assigned keyboard shortcuts when the Knob has focus. Undo Objects are added exclusively by setValue or setScript. setValue and setScript both accept the kwarg `undo = False` for instances where one of these functions is called repeatedly, and multiple undo events are not desirable (ie a drag event).
+
+Special Cases:
+ * Node or Knob Creation or deletion. Changes to order AppCore.UndoQueue does not affect or be affected by creation or deletion of objects because once they are deleted, their contextual UndoQueues exist only as serialized objects in AppCore.UndoQueue, and will not be available to the user to make any calls that would modify the order.
+ * RunOnce Scripts that are designed to be undoable. ScriptButtons are a special class of Knob that implement an UndoQueue very similar to that of NodeOwningObject, before the script starts, the knob calls AppCore.captureUndoSequence(), AppCore sets a flag and starts adding Undo objects to a list as they come in. Where the ScriptButton diverges from a NodeOwningObject though is that it then calls AppCore.popUndoSequence() instead of AppCore.retreiveUndoSequence(). This is because it is not practical for a script button to accept a setFocus event by the user, the only obvious place to run the undo event is in the global context.
+ * Looping Scripts that are designed not to be undoable, 
+## Contextual Undo
+Contextual undo events are handled by individual subclasses of the [UndoQueueingObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#undoqueueingobject) each registers events, with both its own UndoQueue/RedoQueue, and its parent object's UndoQueue. If no parent is found, the parent has no UndoQueue, or the parent specifically disallows registration of Undo Objects from its children, 
+
+When a contextual undo event occurs, the undo event is moved from AppCore.UndoQueue to the top of AppCore.RedoQueue, and also from the object's UndoQueue to the object's RedoQueue, and moved to the top of the RedoQueue at both levels.
