@@ -26,45 +26,35 @@ cases substantially enough to make these types of abuses easier to justify.
 
 
 In the case of MediaApp, the primary structural goal is to provide Node Based GUIs and data structures. The 
-complexity inherent in such a structure necessitates the use of the **NUE Framework**. An example of the abuses I mentioned can be found in the AppCore section below, where I am abusing the sys.modules dictionary for the purposes of simplifying the namespace of the api.
+complexity inherent in such a structure necessitates the use of the **NUE Framework**. An example of the abuses I mentioned can be found in the [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) section below, where I am abusing the sys.modules dictionary for the purposes of simplifying the namespace of the api.
 
 ## AppCore
-  AppCore is an instance of the AppCore.Core class registered in `sys.modules` as 
-  'AppCore'. See [here](http://code.activestate.com/recipes/65207-constants-in-python/) 
-  for the genesis of this idea. By using this obscure pattern I am able 
-  to expose the instance as if it were a module, and greatly simplify the namespace
+  **AppCore** is an instance of the AppCore.Core class registered in `sys.modules` as 'AppCore'. See [here](http://code.activestate.com/recipes/65207-constants-in-python/) for the genesis of this idea. By using this obscure pattern I am able to expose the instance as if it were a module, and greatly simplify the namespace
 
     import AppCore
     print AppCore.allNodes()
 
-  AppCore is not explicitly defined as a 
-  [singleton](https://kasunh.wordpress.com/2012/10/08/singleton-in-python/),
-  but since it creates a `QtGui.QApplication`
-  object as part of its `__init__()` method, 
-  [PySide](https://pyside.github.io/docs/pyside/index.html) will raise an
-  error if you attempt to call another instance of it.
+  **AppCore** is not explicitly defined as a [singleton](https://kasunh.wordpress.com/2012/10/08/singleton-in-python/), but since it creates a `QtGui.QApplication` object as part of its `__init__()` method, [PySide](https://pyside.github.io/docs/pyside/index.html) will raise an error if you attempt to call another instance of it.
 
-  AppCore is a special subclass of NodeOwningObject, containing its own
-  nodes for the purpose of providing a root structure to the application.
+  **AppCore** is a special subclass of [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject), containing its own nodes for the purpose of providing a root structure to the application.
 
-  AppCore also provides 3 different dictionaries of settings for the Various
-  levels of 
+  **AppCore** also provides 3 different dictionaries of settings for the Various levels of 
 ## NodeOwningObject
-  A NodeOwningObject is an object that implements a number of methods for
-  creating and managing nodes. NodeOwningObjects will usually do this by 
-  inheriting the NodeOwningObject class.
+  A **NodeOwningObject** is an object that implements a number of methods for
+  creating and managing nodes. **NodeOwningObjects** will usually do this by 
+  inheriting the **NodeOwningObject** class.
 
-  By default all of the nodes that a NodeOwningObject creates or registers
-  are subsequently registered with AppCore. This can be overridden, but is
+  By default all of the nodes that a **NodeOwningObject** creates or registers
+  are subsequently registered with **AppCore**. This can be overridden, but is
   highly discouraged as this will break default project saving/loading 
   functionality, and any other methods that depend on the AppCore.allNodes()
   method.
 
-  AppCore is a special subclass of NodeOwningObject that has overridden most of 
+  [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) is a special subclass of **NodeOwningObject** that has overridden most of 
   the classes default methods.
 
 ## NodeLinkedWidget or WidgetLinkedNode
-A **NodeLinkedWidget** is a widget, that upon creation, will create a specialized node for itself with the NodeOwningObject it is assigned to. If no [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) is assigned, it will create the node with
+A **NodeLinkedWidget** is a widget, that upon creation, will create a specialized node for itself with the [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) it is assigned to. If no [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) is assigned, it will create the node with
 
 Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create an instance of the widget type that it is linked to, and call `AppCore.dockThisWidget(widget)`
 ## ActiveNode
