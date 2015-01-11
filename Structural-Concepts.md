@@ -72,33 +72,28 @@ Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create
   When attempting to call or retrieve attributes from the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode), the **SensitiveObject** is expected to call `hasattr()` and `callable()` accordingly on the [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) and attribute so that an exception does not occur. The [ActiveNode](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#activenode) may or may not have implemented the attribute the **SensitiveObject** is asking for.
 
 ## SoftDelete
-When a user asks to delete a Node or Knob it is not actually deleted. Several things happen:
+When a user asks to delete a Node or Knob it is not actually deleted. *SoftDelete* is called and several things happen:
   * Any timelineCaches  or frameCaches are emptied.
   * Linked Widgets and properties Widgets are hidden.
   * The Node is "Disowned" by the **NodeOwningObject** but not "emancipated".
-  * It still contains a pointer to its "estranged" owner so that it can ReRegister itself in case the action is UnDone. 
-  *  The last remaining pointer to the Node/Knob is left in the UndoQueue. 
+  * It still contains a pointer to its "estranged" owner
+  * The last remaining pointer to the Node/Knob is left in the UndoQueue. 
 
 The Node/Knob is deleted permanently by the garbage collector once UndoQueue discards it. Discards will happen only when the UndoQueue is beyond it's preferred threshold.
 
+If *SoftDelete* is called again (because of an **UndoAction**):
+  * The Node/Knob ReRegisters itself with it's estranged owner
+  
 ## UndoQueue
 Knobs are the only modifiable objects in MediaApp that can either be undone or redone. 
 **There are 2 exceptions to this rule:**
  * Node creation and deletion. (Because they contain Knobs)
  * Widgets that implement their own QUndoStack such as QTextEdit (Used in the ScriptEditor Widget) Undo operations in a QUndoStack will not be registered with any MediaApp UndoQueue, and are simply left to be useful in their own contexts.
 
-
-UndoQueue items are either single tuples, or lists of tuples, a given UndoQueue may contain a mixture of both.
-
-**Contents of each tuple:**
-  0. A the memory address at which the corresponding object exists. If it is a Node/Knob that has been created or deleted, this is simply a value of True or False accordingly.
-  1. An **UndoAction** which is sa /tring that contains a executable call that will either:
-    
-    * set value or script of a Knob back to where it was. (example "AppCore.TimeLineWidget['Clip001']['xpos'].setValue(50)").
-    * **SoftDelete** a Node or Knob.
+An UndoQueue item can be either an **UndoAction** or an **UndoSequence**. A given UndoQueue may contain a mixture of both.
 
 
-**There are 4 levels of UndoQueues:**
+**There are 4 types of UndoQueues:**
  1. AppCore.UndoQueue provides a global undo context, in which all undo/redo objects are ultimately registered. Can be accessed via edit menu, or an assigned keyboard shortcut. Order of objects is subject to change
  2. NodeOwningObject.UndoQueue Lists of changes to multiple knobs at a time are registered (ie xpos, ypos). Additionally Creation or Deletion of Nodes will be registered by the NodeOwningObject. The primary case for this is drag events, in which a special watch flag is set with AppCore.UndoQueue to watch for and return changes for a given period of time. Undo/Redo events are broadcast to AppCore so that the object may be flipped.
 
@@ -108,12 +103,18 @@ UndoQueue items are either single tuples, or lists of tuples, a given UndoQueue 
 
 Each time an undo/redo event occurs, `processUndoAction(action)` or `processRedoAction(action)` is called on the Knob, passing the set parameter to it. In both cases the first thing the Knob does is call `flipUndoAction(action)`, or `flipRedoAction(action)` on all of its ancestors. No matter where the action is at in any queue, unless it is part of an **ActionSequence**, it is flipped from undo/redo to the top of the opposite stack. If the action is part of an **ActionSequence** it is left alone.
 
-(TODO: what about memory addressing?)
-
-
 
 Special Cases:
  * Node or Knob Creation or deletion. Changes to order AppCore.UndoQueue does not affect or be affected by creation or deletion of objects because once they are deleted, their contextual UndoQueues exist only as serialized objects in AppCore.UndoQueue, and will not be available to the user to make any calls that would modify the order.
  * RunOnce Scripts that are designed to be undoable. ScriptButtons are a special class of Knob that implement an UndoQueue very similar to that of NodeOwningObject, before the script starts, the knob calls AppCore.captureUndoSequence(), AppCore sets a flag and starts adding Undo objects to a list as they come in. Where the ScriptButton diverges from a NodeOwningObject though is that it then calls AppCore.popUndoSequence() instead of AppCore.retreiveUndoSequence(). This is because it is not practical for a script button to accept a setFocus event by the user, the only obvious place to run the undo event is in the global context.
  * Looping Scripts that are designed not to be undoable should call AppCore.ignoreUndoEvents() at the beginning of the script, then call AppCore.registerUndoEvents() at the end.  (A special wrapper for these kinds of scripts that does this automatically may be announced in the future.)
 
+## UndoAction
+  0. A pointer to the corresponding object. If it is a Node/Knob that has been **SoftDeleted**, this will be the last persistent pointer to the object.
+  1. An **ActionString** which is a string that contains a executable call that will either:
+    
+    * set value or script of a Knob back to where it was. (example "['xpos'].setValue(50)").
+    * call **SoftDelete** on a Node or Knob.
+
+## UndoSequence
+Simply a list of **UndoActions**
