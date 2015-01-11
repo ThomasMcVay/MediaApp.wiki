@@ -1,4 +1,21 @@
 ## Provide Node Based GUI and Data Structures
+The entire foundation of the MediaApp data structure is based around Nodes that contain Knobs. If your user has some data, it should be inside of a Node.
+
+This enables us to use generic project saving/loading, and generic undo redo functions that cost so much to develop on a per application basis.
+
+## Generic saving and loading.
+A single generic format for saving Project files will suffice. 
+The files will be constructed as human editable ascii files with heavy reliance on [pprint.pformat](https://docs.python.org/3.4/library/pprint.html) in three layers:
+  * AppCore.AppAttributes
+  * AppCore.Nodes
+  * AppCore.UndoQueue
+
+At load time Instances of Nodes will be reconstructed with heavy reliance on `eval` Security concerns associated with these types of executions will be addressed directly in the load project functions.
+
+## UndoQueue
+Again, keeping it fairly simple, a single method will be provided to register an undo action, and only one method will be needed to walk through the queue with undo/redo commands.
+
+UndoQueue items will be python [pkls](https://docs.python.org/3.4/library/pickle.html) that can used to simply replace the instance in question at the time an undo/redo action is called. (What about contextual undo?)
 
 ## Timeline Independence
 AppCore shall not have a current time or frame. [NodeOwningObjects](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) shall be expected to provide these independently in a way that they do not conflict with each other.
@@ -6,6 +23,7 @@ AppCore shall not have a current time or frame. [NodeOwningObjects](https://gith
 Example Case: An instance of a **TimelineWidget** will maintain a Timeline with several **NodeGraph** Nodes on it. Each **NodeGraph** when opened will have it's own separate timeline, so that when viewed that **nodegraph** may have data ranging from 0 to 100 where on the timeline that same data appears at the node's position at frame 800 to 900 
 
 In this way, different kinds of [WidgetLinkedNodes](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodelinkedwidget-or-widgetlinkednode) will be infinitely nestable.
+
 ## Active Terminal and Script Widget
    Active scripting interface in the terminal built from python [cmd module](https://docs.python.org/3.4/library/cmd.html) similar in style to [pdb](https://docs.python.org/3.4/library/pdb.html)
    Active scripting interface in the gui as a provided widget
@@ -41,5 +59,6 @@ Example A Gamma formula for image data might be used in a color correction node,
 
 ## Easily Accessible Icons
    svg files are loaded automatically by IconFromSVG, and exposed as functions in the Icons package. The use of functions rather than instances here is important, because the icons get converted to a QIcon the contains a memory heavy QPixmap. By using a function, the QIcon isn't created in memory until you call for it, in this way I can add thousands of icons taking minimal disk space without impacting available memory. 
+
 
   
