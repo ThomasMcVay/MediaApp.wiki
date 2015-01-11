@@ -26,7 +26,7 @@ and a given set of [Structural Goals](https://github.com/ThomasMcVay/MediaApp/wi
 The primary difference between a **NUE Framework** and a regular Framework is that a **NUE Framework** has 
 structural requirements that make it unsuitable for other Frameworks to be developed from it. Also because the 
 explicit intent of the **NUE Framework** is to not be more than one step away from a **User End Application**, 
-certain amounts of language abuse and magic are made less cumbersome. Of course this does not extend the developer of an **NUE Framework** unlimited license to make their code none generic, but it does limit the range of supported use cases substantially enough to make these types of abuses easier to justify.
+certain amounts of language abuse and magic are made less cumbersome. Of course this does not extend the developer of a **NUE Framework** unlimited license to make their code non-generic, but it does limit the range of supported use cases substantially enough to make these types of abuses easier to justify.
 
 In the case of MediaApp, the primary structural goal is to provide Node Based GUIs and data structures. The 
 complexity inherent in such a structure necessitates the use of the **NUE Framework**. An example of the abuses I mentioned can be found in the [AppCore](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#appcore) section below, where I am abusing the sys.modules dictionary for the purposes of simplifying the namespace of the api.
