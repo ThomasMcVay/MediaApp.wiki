@@ -63,11 +63,10 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   AppCore is a special subclass of NodeOwningObject that has overridden most of 
   the classes default methods.
 
-## NodeLinkedWidget
-  A NodeLinkedWidget is a widget, that upon creation, will create a specialized
-  node for itself with the NodeOwningObject it is assigned to. If no 
-  NodeOwningObject is assigned, it will create the node with
+## NodeLinkedWidget or WidgetLinkedNode
+A **NodeLinkedWidget** is a widget, that upon creation, will create a specialized node for itself with the NodeOwningObject it is assigned to. If no [NodeOwningObject](https://github.com/ThomasMcVay/MediaApp/wiki/Structural-Concepts#nodeowningobject) is assigned, it will create the node with
 
+Alternatively, a **WidgetLinkedNode** is a node that will, upon creation, create an instance of the widget type that it is linked to, and call `AppCore.dockThisWidget(widget)`
 ## ActiveNode
   AppCore allows for exactly one node to be active at any given time. I 
   currently can not think of a need for the use of an active Node for each 
@@ -97,4 +96,3 @@ complexity inherent in such a structure necessitates the use of the **NUE Framew
   on the ActiveNode and attribute so that an exception does not occur. The
   ActiveNode may or may not have implemented the attribute the 
   SensitiveObject is asking for.
-
